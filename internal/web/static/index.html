@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- Ana ekran simgesi: giriş yapılınca app.js kişinin robotuna göre doldurur. -->
+<link rel="manifest" id="manifest" href="yuz-manifest.json">
+<link rel="apple-touch-icon" id="simge">
+<link rel="icon" id="sekme-simge">
+<title>Kiara</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="yuz.css">
+<link rel="stylesheet" href="gosterge.css">
+<link rel="stylesheet" href="takvim.css">
+<link rel="stylesheet" href="ev.css">
+<style id="gosterge-renk"></style>
+<style id="tema"></style>
+</head>
+<body>
+<!-- Tek sayfa: her cihaz yüzle başlar; görevler ve sohbet aşağıdaki .ekran bölümleridir (app.js gösterir). -->
+<div id="yuz" class="gizli">
+  <canvas id="tuval"></canvas>
+  <div id="yazi"></div>
+  <div id="gosterge" class="gizli"></div>
+  <!-- Fotoğraf çerçevesi: sadece menüden açılır, dokununca yüze döner -->
+  <div id="cerceve" class="gizli">
+    <div id="cerceve-0"></div><div id="cerceve-1"></div><div id="cerceve-not"></div>
+    <button id="cerceve-album" data-mod="album"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+
+  <div id="kart" class="gizli">
+    <img id="kart-foto" class="gizli" alt="">
+    <div id="kart-baslik"></div>
+    <ul id="kart-satirlar"></ul>
+    <button id="kart-dugme" class="gizli"></button>
+  </div>
+
+  <div id="ayar" class="gizli"></div>
+
+  <!-- Çift dokununca. Yeni kutu eklemek: buraya bir satır + yuz.js menuSecildi. -->
+  <div id="menu" class="gizli">
+    <div id="menu-ust"><span id="menu-ad"></span><button data-mod="kapat">×</button></div>
+    <div id="sayfa-ana" class="sayfa">
+      <div class="kutu"><button data-mod="sayfa-kiara"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H11l-5 4v-4H3zM7 9h10M7 13h6"/></svg><span id="kiara-kutu"></span></button></div>
+      <div class="kutu"><button data-mod="susle"><svg viewBox="0 0 24 24"><path d="M12 12L3 6v12zM12 12l9-6v12z"/><circle cx="12" cy="12" r="2.500"/></svg><span data-ceviri>İsim, renk ve süs</span></button></div>
+      <div class="kutu"><button data-mod="sayfa-durum"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9v2M15 9v2M8 14.500c2 2.500 6 2.500 8 0"/></svg><span data-ceviri>Durum</span></button></div>
+      <div class="kutu"><button data-mod="mail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6.500l9 7 9-7"/></svg><span id="mail-kutu">Mail</span></button></div>
+      <div class="kutu"><button data-mod="hava"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M1 8h2M3 3l1.500 1.500M13 3l-1.500 1.500M8 20a4 4 0 0 1 0-8 5 5 0 0 1 9.500 1A3.500 3.500 0 0 1 18 20z"/></svg><span data-ceviri>Hava</span></button></div>
+      <div class="kutu"><button data-mod="takvim"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/></svg><span data-ceviri>Takvim</span></button></div>
+      <div class="kutu"><button data-mod="muzik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-ceviri>Müzik</span></button></div>
+      <div class="kutu"><button data-mod="cerceve"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9.500" r="2"/><path d="M2 17l6-4 4 3 5-6 5 5"/></svg><span data-ceviri>Fotoğraflar</span></button></div>
+      <div class="kutu"><button data-mod="gorevler"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M13 6h8M13 13h8M13 20h8"/></svg><span data-ceviri>Görevler</span></button></div>
+      <div class="kutu"><button data-mod="notlar"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h5"/></svg><span data-ceviri>Notlar</span></button></div>
+      <div class="kutu"><button data-mod="animsatici"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4M12 3v2"/></svg><span data-ceviri>Anımsatıcılar</span></button></div>
+      <div class="kutu"><button data-mod="sayfa-sure"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4"/></svg><span data-ceviri>Zamanlayıcı</span></button></div>
+      <div class="kutu"><button data-mod="hesap"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 14.500h.01M12 14.500h.01M16 14.500h.01M8 18h.01M12 18h4"/></svg><span data-ceviri>Hesap makinesi</span></button></div>
+      <div class="kutu"><button data-mod="sayfa-ev"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></svg><span data-ceviri>Ev</span></button></div>
+      <div class="kutu"><button data-mod="kisi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M17 5l4 0M19 3l2 2-2 2M21 11h-4M19 9l-2 2 2 2"/></svg><span data-ceviri>Diğer profiller</span></button></div>
+    </div>
+    <!-- yüzde basılı tutunca da doğrudan bu sayfa açılır -->
+    <div id="sayfa-kiara" class="sayfa gizli">
+      <div class="kutu"><button data-mod="yaz"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><span data-ceviri>Yaz</span></button></div>
+      <div class="kutu"><button data-mod="konus"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span data-ceviri>Konuş</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="günün özeti"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.500 6.500l2 2M19.500 6.500l-2 2M2 14h3M19 14h3M4 20h16"/></svg><span data-ceviri>Günün özeti</span></button></div>
+      <!-- sadece GitHub takibinin sahibinde çıkar: github.js -->
+      <div id="github-yer" class="kutu gizli"><button data-mod="github"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="M6 7.500v9M18 16.500V9a4 4 0 0 0-4-4h-3M13.500 2.500L11 5l2.500 2.500"/></svg><span id="github-kutu">GitHub</span></button></div>
+      <div class="kutu"><button data-mod="ana"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-ceviri>Geri</span></button></div>
+    </div>
+    <div id="sayfa-ev" class="sayfa gizli">
+      <div class="kutu"><button data-mod="ev-mesaj"><svg viewBox="0 0 24 24"><path d="M12 20C4 14 3 10 3 8a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 2-1 6-9 12z"/></svg><span data-ceviri>Aile mesajı</span></button></div>
+      <div class="kutu"><button data-mod="ev-aliskanlik"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-ceviri>Alışkanlıklar</span></button></div>
+      <div class="kutu"><button data-mod="ev-is"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span data-ceviri>Ev işleri</span></button></div>
+      <div class="kutu"><button data-mod="ev-yemek"><svg viewBox="0 0 24 24"><path d="M6 3v7M3.500 3v4a2.500 2.500 0 0 0 5 0V3M6 10v11M17 3c-3 2-3 8 0 10v8zM17 3v18"/></svg><span data-ceviri>Yemek menüsü</span></button></div>
+      <div class="kutu"><button data-mod="alisveris"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/></svg><span data-ceviri>Alışveriş</span></button></div>
+      <div class="kutu"><button data-mod="ana"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-ceviri>Geri</span></button></div>
+    </div>
+    <div id="sayfa-durum" class="sayfa gizli">
+      <div class="kutu"><button data-mod="bos"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="6" height="10" rx="2.500"/><rect x="14" y="7" width="6" height="10" rx="2.500"/></svg><span data-ceviri>Boşta</span></button></div>
+      <div class="kutu"><button data-mod="dinliyor"><svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 1.500M10 10a2 2 0 0 1 4 0c0 1.500-1.500 2-1.500 3.500"/></svg><span data-ceviri>Dinliyor</span></button></div>
+      <div class="kutu"><button data-mod="dusunuyor"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.500 7.500l3 4M16.500 8.500l-3 3M10.500 14.500l-3 3M13.500 14.500l3 2.500"/></svg><span data-ceviri>Düşünüyor</span></button></div>
+      <div class="kutu"><button data-mod="mutlu"><svg viewBox="0 0 24 24"><path d="M4 12c1-5 5-5 6 0M14 12c1-5 5-5 6 0M8 17c2 2 6 2 8 0"/></svg><span data-ceviri>Mutlu</span></button></div>
+      <div class="kutu"><button data-mod="uyuyor"><svg viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span data-ceviri>Uyu</span></button></div>
+      <div class="kutu"><button data-mod="gosterge"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.500"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10.500" r="3.500"/><path d="M5 7h1M5 10h1M18 7h1M18 10h1"/></svg><span data-ceviri>Nöron ağı</span></button></div>
+      <div class="kutu"><button data-mod="ses"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9c1.500 2 1.500 4 0 6M18.500 6.500c3.500 3.500 3.500 7.500 0 11"/></svg><span id="ses-kutu"></span></button></div>
+      <div class="kutu"><button data-mod="dil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span id="dil-dugme">English</span></button></div>
+      <div class="kutu"><button data-mod="tamekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-ceviri>Tam ekran</span></button></div>
+      <!-- geçici: e-tab'ın hoparlörü düzelince kalkacak -->
+      <div class="kutu"><button data-mod="sesdene"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 13 3-10 2 3h4"/></svg><span data-ceviri>Ses denemesi</span></button></div>
+      <div class="kutu"><button data-mod="ana"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-ceviri>Geri</span></button></div>
+    </div>
+    <div id="sayfa-sure" class="sayfa gizli">
+      <div class="kutu"><button data-mod="sor" data-yazi="5 dakika kur"><b>5</b><span data-ceviri>dakika</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="10 dakika kur"><b>10</b><span data-ceviri>dakika</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="15 dakika kur"><b>15</b><span data-ceviri>dakika</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="pomodoro"><b>25+5</b><span>Pomodoro</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="45 dakika kur"><b>45</b><span data-ceviri>dakika</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="60 dakika kur"><b>60</b><span data-ceviri>dakika</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="zamanlayıcı ne kadar kaldı"><svg viewBox="0 0 24 24"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0z"/><circle cx="12" cy="12" r="3"/></svg><span data-ceviri>Ne kadar kaldı?</span></button></div>
+      <div class="kutu"><button data-mod="sor" data-yazi="zamanlayıcıyı durdur"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span data-ceviri>Durdur</span></button></div>
+      <div class="kutu"><button data-mod="ana"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-ceviri>Geri</span></button></div>
+    </div>
+  </div>
+
+  <div id="hesap" class="panel gizli">
+    <div class="panel-ust"><span data-ceviri>Hesap makinesi</span><button data-mod="panel-kapat">×</button></div>
+    <div id="hesap-not"></div>
+    <div id="hesap-ekran">0</div>
+    <div id="hesap-tuslar"></div>
+  </div>
+
+  <div id="muzik" class="panel gizli">
+    <div class="panel-ust"><span data-ceviri>Müzik</span><button data-mod="panel-kapat">×</button>
+      <label id="muzik-ekle" class="gizli"><b data-ceviri>+ Şarkı ekle</b><input id="muzik-dosya" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" multiple></label></div>
+    <div id="muzik-calar">
+      <div id="muzik-ad"></div>
+      <div id="muzik-cizgi"><div><div id="muzik-dolu"></div></div></div>
+      <div id="muzik-sure"></div>
+      <div id="muzik-tuslar"><button id="muzik-geri">⏮&#xFE0E;</button><button id="muzik-cal">▶</button><button id="muzik-ileri">⏭&#xFE0E;</button><button id="muzik-karisik" data-ceviri>Karışık</button></div>
+      <div id="muzik-not"></div>
+    </div>
+    <div id="muzik-liste"></div>
+  </div>
+
+  <div id="mail" class="panel gizli">
+    <div class="panel-ust"><span id="mail-baslik">Mail</span><button data-mod="panel-kapat">×</button></div>
+    <div id="mail-liste"></div>
+  </div>
+
+  <div id="github" class="panel gizli">
+    <div class="panel-ust"><span id="github-baslik">GitHub</span><button data-mod="panel-kapat">×</button></div>
+    <div id="github-liste"></div>
+  </div>
+
+  <div id="album" class="panel gizli">
+    <div class="panel-ust"><span data-ceviri>Fotoğraflar</span><button data-mod="panel-kapat">×</button>
+      <label id="album-ekle" class="gizli"><b data-ceviri>+ Fotoğraf ekle</b><input id="album-dosya" type="file" accept="image/jpeg,image/png" multiple></label></div>
+    <div id="album-ust">
+      <div id="album-kime" class="gizli"><span data-ceviri>Eklediklerimi görecek:</span><button id="album-aile" data-ceviri>Aile</button><button id="album-ben" data-ceviri>Sadece ben</button></div>
+      <div id="album-secim" class="gizli"><button id="album-paylas"></button><button id="album-sil"></button><span id="album-kimin"></span></div>
+      <div id="album-not"></div>
+    </div>
+    <div id="album-liste"></div>
+  </div>
+
+  <div id="takvim" class="panel gizli">
+    <div class="panel-ust"><button data-mod="panel-kapat">×</button><button id="takvim-sonra">›</button><button id="takvim-once">‹</button><button id="takvim-kartlar" data-mod="kartlar" data-ceviri>Kartlar</button><span id="takvim-ay"></span></div>
+    <div id="takvim-izgara"></div>
+    <div id="takvim-yan"></div>
+  </div>
+
+  <!-- Notlar ve Anımsatıcılar aynı panel (notlar.js) -->
+  <div id="notlar" class="panel gizli">
+    <div class="panel-ust"><span id="notlar-baslik"></span><button data-mod="panel-kapat">×</button></div>
+    <div id="notlar-ic">
+      <form id="notlar-form">
+        <textarea id="notlar-yazi" rows="1" autocomplete="off"></textarea>
+        <div id="notlar-vakit" class="gizli">
+          <div class="etiket" data-ceviri>Ne zaman?</div>
+          <input id="notlar-gun" class="tarih" type="date"> <input id="notlar-saat" class="kisa" type="time">
+          <div><span id="notlar-butun" class="cip" data-ceviri>Bütün gün</span></div>
+          <p id="notlar-butun-not" class="tk-not gizli" data-ceviri>Çalmaz; o gün sabah 7'den gece yarısına kadar gözlerimin altında durur.</p>
+        </div>
+        <button id="notlar-kaydet" type="submit" class="dugme" data-ceviri>Kaydet</button>
+        <div id="notlar-hata" class="tk-hata"></div>
+      </form>
+      <div id="notlar-liste"></div>
+    </div>
+  </div>
+
+  <div id="kartlar" class="panel gizli">
+    <div class="panel-ust"><span data-ceviri>Kartlar</span><button data-mod="panel-kapat">×</button></div>
+    <div id="kartlar-ic"></div>
+  </div>
+
+  <div id="ev" class="panel gizli">
+    <div class="panel-ust"><span id="ev-baslik"></span><button data-mod="panel-kapat">×</button></div>
+    <div id="ev-ic"><div id="ev-form"></div><div id="ev-hata" class="tk-hata"></div><div id="ev-liste"></div></div>
+  </div>
+</div>
+
+<div id="giris" class="ekran gizli">
+  <h1>Kim geldi?</h1>
+  <div id="kisiler"></div>
+  <p id="giris-alt" class="gizli"><button id="giris-vazgec" class="dugme ikincil" data-ceviri>Vazgeç</button></p>
+</div>
+
+<div id="pin" class="ekran gizli">
+  <div id="pin-kim"></div>
+  <div id="pin-noktalar">○ ○ ○ ○</div>
+  <div id="pin-hata"></div>
+  <div id="tus-takimi"></div>
+  <button id="pin-geri" class="dugme ikincil">Geri</button>
+</div>
+
+<!-- Kiara'yla yazışma: menüde robotun adı → Yaz. Görevlerden ayrıdır. -->
+<div id="sohbet" class="ekran gizli">
+  <div class="ust">
+    <span id="sohbet-ad" class="sayfa-adi"></span>
+    <button id="sohbet-yuz" class="dugme ikincil" aria-label="Yüz">👀</button>
+  </div>
+  <form id="kiara-form">
+    <input id="kiara-yazi" type="text" maxlength="500" placeholder="Kiara'ya yaz..." autocomplete="off">
+    <button type="submit" id="kiara-gonder" class="dugme" data-ceviri>Sor</button>
+  </form>
+  <div id="hizli">
+    <button class="dugme ikincil" data-yazi="saat kaç" data-ceviri>🕒 Saat</button><button class="dugme ikincil" data-yazi="hava nasıl" data-ceviri>🌤 Hava</button><button class="dugme ikincil" data-yazi="5 dakika kur" data-ceviri>⏲ 5 dk</button><button class="dugme ikincil" data-yazi="pomodoro">⏲ Pomodoro</button><button class="dugme ikincil" data-yazi="hatırlatmalarım" data-ceviri>⏰ Hatırlatmalar</button><button class="dugme ikincil" data-yazi="notlarım" data-ceviri>📝 Notlar</button><button class="dugme ikincil" data-yazi="not al: " data-ceviri>+ Not</button><button class="dugme ikincil" data-panel="muzik" data-ceviri>🎵 Müzik</button><button class="dugme ikincil" data-panel="hesap" data-ceviri>🧮 Hesap</button><button class="dugme ikincil" data-panel="mail">✉️ Mail</button>
+  </div>
+  <div id="kiara-cevap" class="gizli">
+    <span id="kiara-metin"></span>
+    <button id="kiara-dinle" class="dugme ikincil gizli">Dinle</button>
+    <div id="kiara-onay" class="gizli">
+      <button id="kiara-evet" class="dugme kirmizi" data-ceviri>Evet, sil</button>
+      <button id="kiara-hayir" class="dugme ikincil" data-ceviri>Hayır</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hatırlatma ya da zamanlayıcı çalınca, yüz kapalıyken; dokununca kapanır -->
+<div id="alarm" class="gizli"></div>
+<!-- Aile mesajı, yüz kart gösteremeyecek durumdayken (liste ya da panel açık); dokununca görüldü sayılır -->
+<div id="mesaj-bant" class="gizli"></div>
+
+<div id="pano" class="ekran gizli">
+  <div class="ust">
+    <span class="sayfa-adi" data-ceviri>Görevler</span>
+    <button id="yuze-don" class="dugme ikincil" aria-label="Yüz">👀</button>
+  </div>
+  <div id="sekmeler">
+    <button id="sekme-kisisel" class="sekme secili" data-ceviri>Benim</button><button id="sekme-aile" class="sekme" data-ceviri>Aile</button><button id="sekme-alisveris" class="sekme" data-ceviri>Alışveriş</button>
+  </div>
+  <div id="yeni-bant" class="gizli">
+    <span id="yeni-yazi"></span>
+    <button id="gordum" class="dugme" data-ceviri>Gördüm</button>
+  </div>
+  <form id="ekle-form">
+    <input id="ekle-yazi" type="text" maxlength="200" placeholder="Yeni görev..." data-ceviri-yer autocomplete="off">
+    <button type="submit" class="dugme" data-ceviri>Ekle</button>
+  </form>
+  <div id="liste"></div>
+</div>
+
+<script src="ortak.js"></script>
+<script src="dil.js"></script>
+<script src="yuz-takilar.js"></script>
+<script src="gosterge.js"></script>
+<script src="tema.js"></script>
+<script src="hesap.js"></script>
+<script src="muzik.js"></script>
+<script src="mail.js"></script>
+<script src="github.js"></script>
+<script src="foto.js"></script>
+<script src="takvim.js"></script>
+<script src="notlar.js"></script>
+<script src="kart.js"></script>
+<script src="ev.js"></script>
+<script src="kulak.js"></script>
+<script src="pomodoro.js"></script>
+<script src="yuz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

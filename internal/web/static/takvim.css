@@ -1,0 +1,89 @@
+/* Takvim, albüm, fotoğraf çerçevesi ve fotoğraflı kart (takvim.js, foto.js). Flexbox/grid yok. */
+#cerceve { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #000; overflow: hidden; }
+#cerceve-0, #cerceve-1 { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0;
+  background: no-repeat center center; -webkit-background-size: contain; background-size: contain;
+  -webkit-transition: opacity 1.2s; transition: opacity 1.2s; }
+#cerceve-0.gorunur, #cerceve-1.gorunur { opacity: 1; }
+#cerceve-not { position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #8b949e; }
+#cerceve-album { position: absolute; right: 12px; bottom: 12px; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px;
+  background: rgba(0, 0, 0, 0.45); -webkit-appearance: none; }
+#cerceve-album svg { display: block; width: 32px; height: 32px; margin: 0 auto; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.8; pointer-events: none; }
+
+#kart-foto { float: right; max-width: 46%; max-height: 100%; margin-left: 20px; border-radius: 14px; }
+
+.panel input[type=text], .panel input[type=tel], .panel input[type=time], .panel input[type=date], .panel textarea { width: 100%; padding: 10px 12px; font-size: 20px; font-family: inherit;
+  color: #e6edf3; background: #0d1117; border: 1px solid #30363d; border-radius: 10px; -webkit-appearance: none; -webkit-user-select: text; user-select: text; }
+.panel input.kisa { width: 150px; }
+.panel textarea { display: block; line-height: 1.35; resize: none; overflow: hidden; }
+
+#takvim .panel-ust button { width: 54px; }
+#takvim .panel-ust #takvim-kartlar { width: auto; height: 40px; line-height: 40px; margin: 12px 14px 0 0; padding: 0 16px; font-size: 18px; border-radius: 10px; }
+#kartlar-ic, #ev-ic, #notlar-ic { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; max-width: 760px; margin: 0 auto; padding: 0 18px 24px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#kartlar-ic .etiket, #ev-ic .etiket, #notlar-ic .etiket { color: #8b949e; font-size: 16px; margin: 14px 0 6px; }
+#kartlar-ic .dugme, #ev-ic .dugme, #notlar-ic .dugme { font-size: 18px; margin: 10px 6px 0 0; padding: 12px 18px; }
+#kartlar .cip, #ev .cip, #notlar .cip, #takvim .cip { display: inline-block; padding: 10px 14px; margin: 0 6px 6px 0; border-radius: 18px; background: #21262d; font-size: 18px; cursor: pointer; }
+#kartlar .kisa { width: 170px; }
+#kartlar .tarih, #notlar .tarih { width: 210px; }
+.zk b { display: block; font-size: 21px; font-weight: normal; }
+.zk p { margin: 4px 0 10px; color: #a9b4bf; font-size: 17px; }
+.zk.kapali b, .zk.kapali p { opacity: 0.45; }
+#takvim-izgara { position: absolute; left: 0; top: 64px; bottom: 10px; width: 58%; padding: 0 6px 0 12px; }
+.tg-ad { float: left; width: 14.28%; height: 26px; text-align: center; font-size: 15px; color: #8b949e; }
+.tg { float: left; width: 14.28%; height: 15.6%; padding: 3px; cursor: pointer; }
+.tg div { height: 100%; border: 2px solid transparent; border-radius: 12px; background: #0d1921; text-align: center; overflow: hidden; }
+.tg b { display: inline-block; min-width: 32px; height: 32px; line-height: 32px; margin-top: 2px; border-radius: 16px; font-weight: normal; font-size: 20px; }
+.tg span { display: block; height: 10px; line-height: 8px; }
+.tg i { display: inline-block; width: 8px; height: 8px; margin: 0 2px; border-radius: 4px; background: #8b949e; }
+.tg i.n-dogum { background: #ff8a65; }
+.tg i.n-hatirlatma { background: #ffd54f; }
+.tg i.n-dini { background: #b388ff; }
+.tg i.n-not { background: #e6edf3; }
+.tg.soluk { opacity: 0.35; }
+#takvim-yan { position: absolute; right: 0; top: 64px; bottom: 0; width: 42%; padding: 0 14px 14px 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#takvim-yan .dugme { font-size: 17px; margin: 6px 4px 0 0; padding: 11px 14px; border-radius: 10px; }
+#takvim-yan .etiket { color: #8b949e; font-size: 16px; margin: 12px 0 6px; }
+#notlar-form { padding-top: 6px; }
+#notlar-yazi { margin-top: 10px; }
+#notlar-form .cip, #takvim-yan .cip { margin: 10px 0 0; }
+.tk-baslik { font-size: 20px; margin: 8px 0; }
+.tk { background: #0d1921; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; font-size: 18px; line-height: 1.35; word-wrap: break-word; }
+.tk em { font-style: normal; margin-right: 8px; }
+.tk-sil { float: right; color: #8b949e; padding: 6px 12px; margin: -6px -8px -6px 8px; cursor: pointer; }
+.tk-sil.emin { color: #fff; background: #da3633; border-radius: 8px; }
+.tk-not { color: #8b949e; font-size: 17px; margin: 8px 0; }
+.tk-hata { color: #ff7b72; font-size: 16px; min-height: 20px; margin-top: 8px; }
+#takvim-fotolar { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#takvim-fotolar img { width: 76px; height: 76px; margin: 0 6px 6px 0; border: 3px solid transparent; border-radius: 12px; cursor: pointer; }
+
+#album-ekle { float: right; position: relative; margin-right: 14px; font-size: 18px; cursor: pointer; }
+#album-ekle b { font-weight: normal; border-radius: 10px; padding: 9px 14px; }
+#album-dosya { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
+#album-ust { position: absolute; left: 0; right: 0; top: 64px; height: 126px; max-width: 960px; margin: 0 auto; padding: 0 18px; font-size: 17px; color: #8b949e; }
+#album-ust button { padding: 10px 14px; margin: 0 6px 8px 0; font-size: 17px; color: #e6edf3; border-radius: 10px; }
+#album-kime span { margin-right: 10px; }
+#album-not { color: #ffd98f; font-size: 16px; max-height: 40px; overflow: hidden; }
+#album-liste { position: absolute; left: 0; right: 0; top: 190px; bottom: 0; max-width: 960px; margin: 0 auto; padding: 0 14px 12px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#album-liste p { clear: both; text-align: center; padding-top: 12px; }
+.foto { position: relative; float: left; width: 20%; padding: 4px; cursor: pointer; }
+.foto img { display: block; width: 100%; border: 4px solid transparent; border-radius: 14px; }
+.foto i { position: absolute; left: 12px; bottom: 12px; padding: 2px 8px; font-size: 13px; font-style: normal; color: #fff; background: rgba(0, 0, 0, 0.6); border-radius: 8px; }
+
+@media (max-width: 600px) {
+  #takvim .panel-ust #takvim-kartlar { padding: 0 9px; font-size: 15px; margin-right: 0; }
+  #takvim .panel-ust button { width: 42px; }
+  #kartlar .kisa { width: 148px; padding-right: 4px; }
+  .foto { width: 33.33%; }
+  #takvim-ay { font-size: 20px; white-space: nowrap; }
+  #album-ekle { margin-right: 0; font-size: 15px; }
+  #album-ekle b { padding: 9px 10px; }
+  #album-kime span { margin-right: 6px; font-size: 14px; }
+  #album-ust button { padding: 9px 10px; margin-right: 3px; font-size: 14px; }
+}
+@media (max-height: 480px) { .tg b { height: 24px; line-height: 24px; min-width: 24px; font-size: 16px; margin-top: 0; } }
+@media (orientation: portrait) {
+  #takvim-izgara { width: auto; right: 0; bottom: auto; height: 50%; padding: 0 8px; }
+  #takvim-yan { left: 0; width: auto; top: 50%; margin-top: 70px; padding: 0 14px 14px; }
+  #kart-foto { float: none; display: block; max-width: 100%; max-height: 60%; margin: 0 auto 14px; }
+}

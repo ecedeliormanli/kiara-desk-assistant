@@ -1,0 +1,26 @@
+[Unit]
+Description=Kiara beyni (görevler, kullanıcılar, canlı ekran)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=kiara
+Group=kiara
+ExecStart=/usr/local/bin/kiara serve
+# Gizli anahtarlar burada (listesi README'de). Eksik olanın özelliği kapalı kalır.
+# Dosyayı sadece root okur (chmod 600).
+EnvironmentFile=-/etc/kiara/kiara.env
+# /var/lib/kiara klasörünü systemd açar ve kiara kullanıcısına verir.
+StateDirectory=kiara
+StateDirectoryMode=0750
+# 80 numaralı kapıyı (port) root olmadan açabilsin.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

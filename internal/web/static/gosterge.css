@@ -1,0 +1,44 @@
+/* LG ekranının tabletteki hali (gosterge.js). Renkleri JS yazar. Flexbox/grid yok. */
+#gosterge { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #000; overflow: hidden;
+  font-family: "Droid Sans Mono", "DejaVu Sans Mono", Menlo, "Courier New", monospace; line-height: 1.35; }
+#gosterge i, #gosterge b, #gosterge h3 { font-style: normal; font-weight: normal; }
+#gosterge p { margin: 0; white-space: nowrap; overflow: hidden; }
+#gosterge .sag { float: right; margin-left: 1em; }
+#g-ust { position: absolute; left: 1%; right: 1%; top: 0.3em; white-space: nowrap; }
+.gk { position: absolute; border: 1px solid; }
+.gk h3 { position: absolute; left: 0.8em; top: -0.75em; margin: 0; padding: 0 0.5em; background: #000; font-size: 1em; white-space: nowrap; }
+.gk .ic { position: absolute; left: 0.9em; right: 0.9em; top: 0.9em; bottom: 0.5em; overflow: hidden; }
+#g-bugun .alt { position: absolute; left: 0; right: 0; bottom: 0; background: #000; }
+#g-bugun .ikili b { display: inline-block; width: 5.6em; }
+#gosterge .tek { display: block; overflow: hidden; text-overflow: ellipsis; }
+#gosterge .sagda { text-align: right; }
+.cubuk i { display: inline-block; width: 0.42em; height: 0.6em; margin-right: 0.12em; }
+#g-akis { position: absolute; left: 0; right: 0; bottom: 0; } /* en yeni satır altta, taşan üstten kesilir */
+#g-akis .imlec { display: inline-block; width: 0.55em; height: 1em; vertical-align: -0.15em; margin-left: 1px; }
+#gosterge canvas { position: absolute; display: block; }
+#g-goz { left: 4%; top: 10%; width: 92%; height: 84%; }
+#g-kure { left: 0; top: 0; width: 100%; height: 100%; }
+#g-kure-sol { position: absolute; left: 1em; top: 0.4em; }
+#g-kure-sag { position: absolute; right: 1em; top: 0.4em; }
+#g-ses { left: 3%; top: 12%; width: 94%; height: 80%; }
+.olcu { position: absolute; left: 0.9em; right: 0.9em; height: 28%; top: 6%; }
+.olcu + .olcu { top: 37%; }
+.olcu + .olcu + .olcu { top: 68%; }
+.olcu canvas { right: 0; top: 0; width: 62%; height: 100%; }
+/* yatay: LG'deki düzen */
+.k-kiara { left: 0.3%; width: 26%; top: 5%; height: 23%; }
+.k-sistem { left: 0.3%; width: 26%; top: 31%; height: 35%; }
+.k-kure { position: absolute; left: 27%; width: 46%; top: 4%; height: 62%; }
+.k-isler { right: 0.3%; width: 26%; top: 5%; height: 23%; }
+.k-bugun { right: 0.3%; width: 26%; top: 31%; height: 35%; }
+.k-akis { left: 0.3%; width: 62%; top: 69%; height: 30%; }
+.k-ses { right: 0.3%; width: 36.5%; top: 69%; height: 30%; }
+/* dik */
+.dik .k-kure { left: 0; width: 100%; top: 3%; height: 34%; }
+.dik .k-kiara { left: 1%; width: 48%; top: 38.5%; height: 15%; }
+.dik .k-isler { right: 1%; width: 48%; top: 38.5%; height: 15%; }
+.dik .k-sistem { left: 1%; width: 48%; top: 55.5%; height: 19.5%; }
+.dik .k-bugun { right: 1%; width: 48%; top: 55.5%; height: 19.5%; }
+.dik .k-akis { left: 1%; width: 98%; top: 77%; height: 14%; }
+.dik .k-ses { right: 1%; width: 98%; top: 93%; height: 6.5%; }
+@media (max-width: 600px) { #g-ust .tarih, #g-ust .anasistem { display: none; } }
